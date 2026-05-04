@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RAMATH & RAMATH - Modern construction firm building innovative, sustainable structures for tomorrow's world with precision and craftsmanship.">
+    <title>RAMATH & RAMATH | Premium Construction Excellence</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>R&R</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0a0a0a',
+                            light: '#f5f5f5',
+                            gold: '#d4af37',
+                            concrete: '#2d2d2d',
+                            glass: 'rgba(255, 255, 255, 0.05)',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --accent: #d4af37;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .lenis.lenis-smooth { height: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .text-reveal {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+            mix-blend-mode: difference;
+        }
+
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .perspective-container {
+            perspective: 1000px;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            border-color: var(--accent);
+        }
+
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url("https://grains.vercel.app/grain.png");
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+        /* Placeholder Images */
+        .placeholder-img {
+            background: linear-gradient(45deg, #1a1a1a 25%, #2d2d2d 25%, #2d2d2d 50%, #1a1a1a 50%, #1a1a1a 75%, #2d2d2d 75%);
+            background-size: 40px 40px;
+            animation: shimmer 2s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -40px 0; }
+            100% { background-position: 40px 0; }
+        }
+
+        /* Improved Mobile Menu */
+        .mobile-menu {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateY(0);
+        }
+
+        /* Image hover effects */
+        .img-hover {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .img-hover:hover {
+            transform: scale(1.02);
+        }
+
+        /* Mobile-only small text */
+        @media (max-width: 768px) {
+            .mobile-small {
+                font-size: 0.875rem;
+                line-height: 1.25rem;
+            }
+            
+            .mobile-small h2, 
+            .mobile-small h3, 
+            .mobile-small h4 {
+                font-size: 1.3em !important;
+            }
+            
+            .mobile-small p {
+                font-size: 0.875rem !important;
+            }
+            
+        }
+
+        /* Image styling */
+        .cover-image {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* NEW: Logo styling */
+        .logo-img {
+            height: 32px;
+            width: auto;
+            filter: brightness(0) invert(1);
+            transition: all 0.3s ease;
+        }
+        
+        .logo-img:hover {
+            filter: brightness(0) invert(0.8) sepia(1) hue-rotate(10deg) saturate(5);
+        }
+        
+        @media (max-width: 768px) {
+            .logo-img {
+                height: 30px;
+            }
+        }
+
+        /* NEW: Projects section unique styles */
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 30%, transparent 100%);
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+        
+        .project-number {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 5rem;
+            font-family: 'Playfair Display', serif;
+            color: rgba(212, 175, 55, 0.1);
+            font-weight: 900;
+            line-height: 1;
+            transition: all 0.5s ease;
+        }
+        
+        .project-card:hover .project-number {
+            color: rgba(212, 175, 55, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .project-line {
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover .project-line {
+            width: 60px;
+        }
+        
+        /* NEW: Floating elements animation */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(2deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+        
+        .gentle-float {
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+        
+        .delay-1 { animation-delay: -1s; }
+        .delay-2 { animation-delay: -2s; }
+        .delay-3 { animation-delay: -3s; }
+        
+        /* NEW: Glow effect for cards */
+        .glow-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glow-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #d4af37, #ffffff, #d4af37);
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .glow-card:hover::before {
+            opacity: 0.3;
+        }
+        
+        /* NEW: Parallax layers */
+        .parallax-layer {
+            will-change: transform;
+        }
+        
+        .layer-1 { transform: translateZ(-100px); }
+        .layer-2 { transform: translateZ(-50px); }
+        .layer-3 { transform: translateZ(0); }
+        
+        /* NEW: Text stroke effect */
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.1);
+            color: transparent;
+        }
+
+        /* NEW: Mobile horizontal scroll for projects */
+        .projects-mobile-scroll {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+            padding-bottom: 1rem;
+        }
+        
+        .projects-mobile-scroll::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        
+        .project-card-mobile {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+            margin-right: 1.5rem;
+        }
+        
+        .project-card-mobile:last-child {
+            margin-right: 0;
+        }
+        
+        /* Mobile project overlay adjustments */
+        @media (max-width: 768px) {
+            .project-overlay-mobile {
+                padding: 1.5rem;
+                transform: translateY(0);
+                background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.6) 100%);
+            }
+            
+            .project-number-mobile {
+                font-size: 3rem;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .projects-container-desktop {
+                display: none;
+            }
+            
+            .projects-container-mobile {
+                display: block;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .projects-container-mobile {
+                display: none;
+            }
+            
+            .projects-container-desktop {
+                display: block;
+            }
+        }
+        
+        /* NEW: Scroll indicator for mobile projects */
+        .scroll-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .scroll-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.2);
+            transition: background-color 0.3s ease;
+        }
+        
+        .scroll-dot.active {
+            background-color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="cursor hidden md:block" id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-6 md:px-12 flex justify-between items-center">
+        <div class="text-xl md:text-2xl font-serif font-bold tracking-tighter uppercase opacity-100" id="nav-logo">
+            <!-- Replaced text logo with image -->
+            <img src="8.png" alt="RAMATH & RAMATH Construction" class="logo-img">
+        </div>
+        <div class="hidden md:flex gap-12 text-sm uppercase tracking-widest font-medium">
+            <a href="#about" class="hover:text-brand-gold transition-colors duration-300">About</a>
+            <a href="#services" class="hover:text-brand-gold transition-colors duration-300">Services</a>
+            <a href="#projects" class="hover:text-brand-gold transition-colors duration-300">Projects</a>
+            <a href="#team" class="hover:text-brand-gold transition-colors duration-300">Team</a>
+            <a href="#contact" class="hover:text-brand-gold transition-colors duration-300">Contact</a>
+        </div>
+        <div class="md:hidden relative">
+            <button class="w-10 h-10 flex flex-col justify-center items-center gap-1.5" id="mobile-menu-btn">
+                <span class="w-6 h-0.5 bg-white transition-transform duration-300" id="line1"></span>
+                <span class="w-6 h-0.5 bg-white transition-transform duration-300" id="line2"></span>
+                <span class="w-6 h-0.5 bg-white transition-transform duration-300" id="line3"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed top-0 left-0 w-full h-screen bg-brand-dark z-40 px-6 py-24 flex flex-col items-center justify-center gap-8 glass md:hidden" id="mobile-menu">
+        <a href="#about" class="text-2xl font-serif hover:text-brand-gold transition-colors duration-300" onclick="closeMobileMenu()">About</a>
+        <a href="#services" class="text-2xl font-serif hover:text-brand-gold transition-colors duration-300" onclick="closeMobileMenu()">Services</a>
+        <a href="#projects" class="text-2xl font-serif hover:text-brand-gold transition-colors duration-300" onclick="closeMobileMenu()">Projects</a>
+        <a href="#team" class="text-2xl font-serif hover:text-brand-gold transition-colors duration-300" onclick="closeMobileMenu()">Team</a>
+        <a href="#contact" class="text-2xl font-serif hover:text-brand-gold transition-colors duration-300" onclick="closeMobileMenu()">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex flex-col items-center justify-center overflow-hidden grid-bg px-6">
+        <!-- Background elements -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] opacity-10" viewBox="0 0 1000 1000">
+                <path d="M0,500 L1000,500 M500,0 L500,1000" stroke="white" stroke-width="0.5" fill="none" />
+                <circle cx="500" cy="500" r="300" stroke="white" stroke-width="0.5" fill="none" />
+                <path d="M200,200 L800,800 M800,200 L200,800" stroke="white" stroke-width="0.5" fill="none" />
+            </svg>
+            <!-- Construction elements -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-0.5 bg-white opacity-5 rotate-45 floating"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-0.5 bg-white opacity-5 -rotate-12 floating" style="animation-delay: -2s;"></div>
+            
+            <!-- NEW: Construction site elements -->
+            <div class="absolute top-1/3 left-1/4 w-32 h-32 border border-white/5 rounded-full gentle-float"></div>
+            <div class="absolute bottom-1/3 right-1/4 w-24 h-24 border border-white/5 rounded-full gentle-float delay-1"></div>
+            <div class="absolute top-2/3 left-2/3 w-16 h-16 border border-white/5 rounded-full gentle-float delay-2"></div>
+        </div>
+
+        <div class="z-10 text-center max-w-5xl">
+            <div class="overflow-hidden mb-8">
+                <span class="block text-sm tracking-[0.4em] uppercase opacity-60 translate-y-full hero-subtitle">EST. 2025 • PRECISION CONSTRUCTION</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-serif leading-[0.9] font-bold tracking-tighter mb-8" id="hero-title">
+                Building <br> <span class="italic text-brand-gold">Dreams</span> <br> Into Reality
+            </h1>
+            <div class="overflow-hidden mb-12">
+                <p class="text-lg max-w-2xl mx-auto opacity-70 translate-y-full hero-desc" >
+                    We are a new-generation construction company that builds with precision, passion, and purpose. Your vision, our craftsmanship – creating spaces that stand the test of time.
+                </p>
+            </div>
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center opacity-0" id="hero-cta">
+                <a href="#projects" class="px-10 py-4 bg-brand-gold text-black uppercase text-sm tracking-widest font-bold hover:bg-white transition-all duration-500 hover:scale-105">
+                    View Our Work
+                </a>
+                <a href="#contact" class="px-10 py-4 border border-white/20 hover:border-brand-gold uppercase text-sm tracking-widest font-bold transition-all duration-500 hover:scale-105">
+                    Get Free Quote
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-40">
+            <div class="w-[1px] h-16 bg-white/30 overflow-hidden relative">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-brand-gold" id="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 md:px-24 bg-brand-dark mobile-small md:normal">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative group">
+                <div class="aspect-[4/5] relative overflow-hidden rounded-sm img-hover">
+                    <img src="1.jpg" alt="RAMATH & RAMATH Construction Team" class="cover-image">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <!-- Overlay content -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <div class="text-2xl md:text-4xl font-serif text-brand-gold mb-4">R&R</div>
+                            <div class="text-xs md:text-sm uppercase tracking-widest opacity-60">Building Excellence</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-8 -right-8 glass p-6 md:p-8 hidden md:block">
+                    <div class="text-xl md:text-2xl font-serif text-brand-gold">NEW</div>
+                    <div class="text-[10px] md:text-xs uppercase tracking-widest">Fresh Approach</div>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-xs md:text-sm tracking-[0.3em] uppercase text-brand-gold mb-4 md:mb-6 block section-tag">Our Promise</h2>
+                <h3 class="text-2xl md:text-4xl lg:text-5xl font-serif leading-tight mb-6 md:mb-8 section-title">Where Quality Meets Innovation</h3>
+                <p class="text-sm md:text-lg opacity-70 mb-8 md:mb-10 leading-relaxed">
+                    Founded in 2025, Ramath & Ramath Construction brings a fresh perspective to the building industry. We combine traditional craftsmanship with modern technology to deliver exceptional results. Every project is built with integrity, precision, and an unwavering commitment to your satisfaction.
+                </p>
+                <div class="grid grid-cols-2 gap-8 md:gap-12 border-t border-white/10 pt-8 md:pt-10">
+                    <div>
+                        <h4 class="text-xs md:text-sm uppercase tracking-widest mb-3 md:mb-4 opacity-50">Precision</h4>
+                        <p class="text-sm md:text-base">Meticulous attention to detail in every phase of construction.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs md:text-sm uppercase tracking-widest mb-3 md:mb-4 opacity-50">Integrity</h4>
+                        <p class="text-sm md:text-base">Transparent processes and honest communication throughout.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 md:py-32 px-6 md:px-24 bg-brand-concrete/20 mobile-small md:normal">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-xs md:text-sm tracking-[0.3em] uppercase text-brand-gold mb-4 md:mb-6">Why Choose Us</h2>
+            <h3 class="text-2xl md:text-4xl lg:text-5xl font-serif mb-12 md:mb-16">The Ramath & Ramath Difference</h3>
+            
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8 mt-8 md:mt-12">
+                <div class="glass p-6 md:p-8 rounded-sm">
+                    <div class="text-xl md:text-3xl font-serif text-brand-gold mb-3 md:mb-4">01</div>
+                    <h4 class="text-lg md:text-xl font-serif mb-3 md:mb-4">On-Time Completion</h4>
+                    <p class="opacity-70 text-sm md:text-base">We respect your time with realistic schedules and punctual project delivery.</p>
+                </div>
+                
+                <div class="glass p-6 md:p-8 rounded-sm">
+                    <div class="text-xl md:text-3xl font-serif text-brand-gold mb-3 md:mb-4">02</div>
+                    <h4 class="text-lg md:text-xl font-serif mb-3 md:mb-4">Modern Techniques</h4>
+                    <p class="opacity-70 text-sm md:text-base">Utilizing the latest construction technology for superior quality and efficiency.</p>
+                </div>
+                
+                <div class="glass p-6 md:p-8 rounded-sm">
+                    <div class="text-xl md:text-3xl font-serif text-brand-gold mb-3 md:mb-4">03</div>
+                    <h4 class="text-lg md:text-xl font-serif mb-3 md:mb-4">Budget Transparency</h4>
+                    <p class="opacity-70 text-sm md:text-base">No hidden costs. Clear pricing and regular updates on expenditures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="py-20 md:py-32 bg-brand-light text-brand-dark relative overflow-hidden mobile-small md:normal">
+        <div class="absolute top-0 right-0 p-12 md:p-24 opacity-5 pointer-events-none">
+            <span class="text-[15vw] md:text-[20vw] font-serif font-black">BUILD</span>
+        </div>
+        <div class="px-6 md:px-24 max-w-6xl mx-auto text-center">
+            <h2 class="text-xs md:text-sm tracking-[0.3em] uppercase mb-8 md:mb-12 block opacity-60">Our Philosophy</h2>
+            <div class="text-xl md:text-3xl lg:text-5xl font-serif leading-[1.1] mb-8 md:mb-12">
+                "We don't just build structures; we build trust, relationships, and dreams that last generations."
+            </div>
+            <div class="w-16 md:w-24 h-[1px] md:h-[2px] bg-brand-gold mx-auto mb-8 md:mb-12"></div>
+            <p class="max-w-2xl mx-auto text-sm md:text-lg opacity-80 italic">
+                Every nail, every beam, every detail matters. We approach construction with the care and precision you'd expect for your own home.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 md:py-32 px-6 md:px-24 mobile-small md:normal">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-20 gap-6 md:gap-8">
+            <div>
+                <h2 class="text-xs md:text-sm tracking-[0.3em] uppercase text-brand-gold mb-4 md:mb-6 block">Our Services</h2>
+                <h3 class="text-2xl md:text-5xl lg:text-7xl font-serif">Complete <br> Construction Solutions</h3>
+            </div>
+            <p class="max-w-md opacity-60 text-sm md:text-base mb-4">
+                From groundbreaking to final walkthrough, we handle every aspect of your construction project with expertise.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-4 perspective-container">
+            <!-- Service 1 -->
+            <div class="glass p-8 min-h-[300px] md:min-h-[400px] flex flex-col justify-between transition-all duration-500 card-hover group border border-white/10 hover:border-brand-gold/30">
+                <div class="text-brand-gold text-xl md:text-2xl font-serif">01</div>
+                <div>
+                    <h4 class="text-xl md:text-2xl font-serif mb-3 md:mb-4 group-hover:text-brand-gold transition-colors">Custom Home Building</h4>
+                    <p class="text-sm md:text-sm opacity-70 leading-relaxed">Dream home construction from concept to completion with personalized attention.</p>
+                </div>
+                <div class="h-32 md:h-48 mt-4 rounded-sm overflow-hidden">
+                    <img src="2.jpeg" alt="Custom Home Building" class="cover-image">
+                </div>
+            </div>
+            <!-- Service 2 -->
+            <div class="glass p-8 min-h-[300px] md:min-h-[400px] flex flex-col justify-between transition-all duration-500 card-hover group border border-white/10 hover:border-brand-gold/30">
+                <div class="text-brand-gold text-xl md:text-2xl font-serif">02</div>
+                <div>
+                    <h4 class="text-xl md:text-2xl font-serif mb-3 md:mb-4 group-hover:text-brand-gold transition-colors">Commercial Construction</h4>
+                    <p class="text-sm md:text-sm opacity-70 leading-relaxed">Office spaces, retail buildings, and commercial facilities built to impress.</p>
+                </div>
+                <div class="h-32 md:h-48 mt-4 rounded-sm overflow-hidden">
+                    <img src="3.jpeg" alt="Commercial Construction" class="cover-image">
+                </div>
+            </div>
+            <!-- Service 3 -->
+            <div class="glass p-8 min-h-[300px] md:min-h-[400px] flex flex-col justify-between transition-all duration-500 card-hover group border border-white/10 hover:border-brand-gold/30">
+                <div class="text-brand-gold text-xl md:text-2xl font-serif">03</div>
+                <div>
+                    <h4 class="text-xl md:text-2xl font-serif mb-3 md:mb-4 group-hover:text-brand-gold transition-colors">Renovation & Remodeling</h4>
+                    <p class="text-sm md:text-sm opacity-70 leading-relaxed">Transform your existing space with our expert renovation services.</p>
+                </div>
+                <div class="h-32 md:h-48 mt-4 rounded-sm overflow-hidden">
+                    <img src="4.jpeg" alt="Renovation & Remodeling" class="cover-image">
+                </div>
+            </div>
+            <!-- Service 4 -->
+            <div class="glass p-8 min-h-[300px] md:min-h-[400px] flex flex-col justify-between transition-all duration-500 card-hover group border border-white/10 hover:border-brand-gold/30">
+                <div class="text-brand-gold text-xl md:text-2xl font-serif">04</div>
+                <div>
+                    <h4 class="text-xl md:text-2xl font-serif mb-3 md:mb-4 group-hover:text-brand-gold transition-colors">Sustainable Building</h4>
+                    <p class="text-sm md:text-sm opacity-70 leading-relaxed">Eco-friendly construction using green materials and energy-efficient designs.</p>
+                </div>
+                <div class="h-32 md:h-48 mt-4 rounded-sm overflow-hidden">
+                    <img src="5.jpeg" alt="Sustainable Building" class="cover-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 md:py-32 px-6 md:px-24 bg-brand-dark mobile-small md:normal">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-xs md:text-sm tracking-[0.3em] uppercase text-brand-gold mb-4 md:mb-6">Our Team</h2>
+                <h3 class="text-2xl md:text-5xl lg:text-7xl font-serif">Meet The Builders</h3>
+                <p class="max-w-2xl mx-auto mt-4 md:mt-6 opacity-60 text-sm md:text-base">
+                    A dedicated team of construction professionals, project managers, and craftsmen committed to excellence.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <div class="glass p-6 md:p-8 rounded-sm text-center">
+                    <div class="w-24 h-24 md:w-48 md:h-48 mx-auto mb-4 md:mb-6 overflow-hidden rounded-full">
+                        <img src="6.webp" alt="Alex Ramath" class="cover-image">
+                    </div>
+                    <h4 class="text-lg md:text-2xl font-serif mb-2">Alex Ramath</h4>
+                    <p class="text-brand-gold text-xs md:text-sm uppercase tracking-widest mb-3 md:mb-4">Founder & General Contractor</p>
+                    <p class="opacity-70 text-sm">20+ years in construction with expertise in structural engineering and project management.</p>
+                </div>
+                
+                <div class="glass p-6 md:p-8 rounded-sm text-center">
+                    <div class="w-24 h-24 md:w-48 md:h-48 mx-auto mb-4 md:mb-6 overflow-hidden rounded-full">
+                        <img src="7.webp" alt="Maya Ramath" class="cover-image">
+                    </div>
+                    <h4 class="text-lg md:text-2xl font-serif mb-2">Maya Ramath</h4>
+                    <p class="text-brand-gold text-xs md:text-sm uppercase tracking-widest mb-3 md:mb-4">Operations Director</p>
+                    <p class="opacity-70 text-sm">Specializes in client relations, budgeting, and ensuring seamless project execution.</p>
+                </div>
+                
+                <div class="glass p-6 md:p-8 rounded-sm text-center">
+                    <div class="w-24 h-24 md:w-48 md:h-48 mx-auto mb-4 md:mb-6 overflow-hidden rounded-full">
+                        <img src="7.jpg" alt="Jordan Chen" class="cover-image">
+                    </div>
+                    <h4 class="text-lg md:text-2xl font-serif mb-2">Jordan Chen</h4>
+                    <p class="text-brand-gold text-xs md:text-sm uppercase tracking-widest mb-3 md:mb-4">Site Supervisor</p>
+                    <p class="opacity-70 text-sm">Hands-on expert with 15 years experience in quality control and on-site management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 md:py-32 overflow-hidden bg-brand-dark relative">
+        <!-- Background elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-5">
+            <div class="absolute top-1/4 left-10 w-64 h-64 border border-white/10 rounded-full gentle-float"></div>
+            <div class="absolute bottom-1/4 right-10 w-48 h-48 border border-white/10 rounded-full gentle-float delay-1"></div>
+            <div class="absolute top-3/4 left-1/3 w-32 h-32 border border-white/10 rounded-full gentle-float delay-2"></div>
+        </div>
+        
+        <div class="px-4 md:px-24 mb-12 md:mb-16 relative z-10">
+            <h2 class="text-xs md:text-sm tracking-[0.3em] uppercase text-brand-gold mb-4 md:mb-6 block">Our Projects</h2>
+            <h3 class="text-2xl md:text-5xl lg:text-7xl font-serif mb-4 md:mb-6">Construction <span class="text-stroke">Excellence</span></h3>
+            <p class="max-w-2xl mt-4 md:mt-6 opacity-60 text-sm md:text-base">
+                See how we've transformed visions into beautiful, functional spaces through quality construction.
+            </p>
+        </div>
+
+        <!-- Mobile Projects - Horizontal Scroll -->
+        <div class="projects-container-mobile px-4 md:px-24 relative z-10">
+            <div class="projects-mobile-scroll" id="projects-mobile-scroll">
+                <!-- Project 1 -->
+                <div class="project-card-mobile glow-card">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-lg">
+                        <img src="4.jpeg" alt="Modern Family Residence" class="cover-image img-hover">
+                        <div class="project-number project-number-mobile">01</div>
+                        <div class="project-overlay project-overlay-mobile">
+                            <div class="mb-4">
+                                <span class="px-3 py-1.5 bg-brand-gold text-black text-xs tracking-widest uppercase">Featured</span>
+                            </div>
+                            <h4 class="text-xl font-serif mb-2">Modern Family Residence</h4>
+                            <p class="text-sm opacity-70 mb-4">Custom-built 4-bedroom home with sustainable features and luxury finishes.</p>
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs uppercase tracking-widest opacity-50">2024 • Residential</span>
+                                <div class="project-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card-mobile glow-card">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-lg">
+                        <img src="5.jpeg" alt="Commercial Office Space" class="cover-image img-hover">
+                        <div class="project-number project-number-mobile">02</div>
+                        <div class="project-overlay project-overlay-mobile">
+                            <h4 class="text-xl font-serif mb-2">Commercial Office Space</h4>
+                            <p class="text-sm opacity-70 mb-4">10,000 sq ft office building completed 2 weeks ahead of schedule.</p>
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs uppercase tracking-widest opacity-50">Commercial</span>
+                                <div class="project-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card-mobile glow-card">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-lg">
+                        <img src="1.jpg" alt="Kitchen Renovation" class="cover-image img-hover">
+                        <div class="project-number project-number-mobile">03</div>
+                        <div class="project-overlay project-overlay-mobile">
+                            <h4 class="text-xl font-serif mb-2">Complete Kitchen Renovation</h4>
+                            <p class="text-sm opacity-70 mb-4">Luxury kitchen remodel with custom cabinetry and high-end appliances.</p>
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs uppercase tracking-widest opacity-50">Renovation</span>
+                                <div class="project-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card-mobile glow-card">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-lg">
+                        <img src="2.jpeg" alt="New Construction Project" class="cover-image img-hover">
+                        <div class="project-number project-number-mobile">04</div>
+                        <div class="project-overlay project-overlay-mobile">
+                            <div class="mb-4">
+                                <span class="px-3 py-1.5 bg-brand-gold/30 text-white text-xs tracking-widest uppercase border border-brand-gold/50">In Progress</span>
+                            </div>
+                            <h4 class="text-xl font-serif mb-2">Sustainable Community Center</h4>
+                            <p class="text-sm opacity-70 mb-4">Net-zero energy community building currently under construction.</p>
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs uppercase tracking-widest opacity-50">Commercial • 2025</span>
+                                <div class="project-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Scroll Indicator -->
+            <div class="scroll-indicator" id="scroll-indicator">
+                <div class="scroll-dot active" data-index="0"></div>
+                <div class="scroll-dot" data-index="1"></div>
+                <div class="scroll-dot" data-index="2"></div>
+                <div class="scroll-dot" data-index="3"></div>
+            </div>
+        </div>
+
+        <!-- Desktop Projects -->
+        <div class="projects-container-desktop px-4 md:px-24 relative z-10">
+            <!-- Project 1 - Full width featured -->
+            <div class="mb-12 md:mb-20 project-card glow-card">
+                <div class="relative aspect-[21/9] overflow-hidden rounded-lg md:rounded-xl">
+                    <img src="4.jpeg" alt="Modern Family Residence" class="cover-image img-hover">
+                    <div class="project-number">01</div>
+                    <div class="project-overlay">
+                        <div class="mb-4">
+                            <span class="px-3 py-1.5 bg-brand-gold text-black text-xs tracking-widest uppercase">Featured Project</span>
+                        </div>
+                        <h4 class="text-2xl md:text-4xl font-serif mb-2">Modern Family Residence</h4>
+                        <p class="text-sm md:text-base opacity-70 mb-4 max-w-lg">Custom-built luxury home featuring sustainable materials, smart home technology, and exceptional craftsmanship.</p>
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs uppercase tracking-widest opacity-50">2024 • Residential • 6 Months</span>
+                            <div class="project-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects 2 & 3 side by side -->
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-20">
+                <!-- Project 2 -->
+                <div class="project-card glow-card">
+                    <div class="relative aspect-square overflow-hidden rounded-lg">
+                        <img src="5.jpeg" alt="Commercial Office Space" class="cover-image img-hover">
+                        <div class="project-number">02</div>
+                        <div class="project-overlay">
+                            <h4 class="text-xl md:text-2xl font-serif mb-2">Commercial Office Space</h4>
+                            <p class="text-sm opacity-70 mb-4">State-of-the-art office building constructed with premium materials and efficient design.</p>
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs uppercase tracking-widest opacity-50">Commercial • 8 Months</span>
+                                <div class="project-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card glow-card">
+                    <div class="relative aspect-square overflow-hidden rounded-lg">
+                        <img src="1.jpg" alt="Kitchen Renovation" class="cover-image img-hover">
+                        <div class="project-number">03</div>
+                        <div class="project-overlay">
+                            <h4 class="text-xl md:text-2xl font-serif mb-2">Luxury Kitchen Renovation</h4>
+                            <p class="text-sm opacity-70 mb-4">Complete kitchen transformation with custom cabinetry and premium finishes.</p>
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs uppercase tracking-widest opacity-50">Renovation • 6 Weeks</span>
+                                <div class="project-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Construction Stats -->
+            <div class="glass p-6 md:p-8 rounded-lg mb-12 md:mb-20">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                    <div class="text-center">
+                        <div class="text-3xl md:text-5xl font-serif text-brand-gold mb-2">15+</div>
+                        <div class="text-xs uppercase tracking-widest opacity-60">Projects Completed</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-5xl font-serif text-brand-gold mb-2">100%</div>
+                        <div class="text-xs uppercase tracking-widest opacity-60">On-Time Delivery</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-5xl font-serif text-brand-gold mb-2">5★</div>
+                        <div class="text-xs uppercase tracking-widest opacity-60">Client Satisfaction</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-5xl font-serif text-brand-gold mb-2">NEW</div>
+                        <div class="text-xs uppercase tracking-widest opacity-60">Founded 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA for Projects -->
+            <div class="text-center">
+                <a href="#contact" class="inline-flex items-center gap-3 px-8 py-4 bg-transparent border border-white/20 hover:border-brand-gold text-sm uppercase tracking-widest font-bold transition-all duration-500 hover:scale-105 group">
+                    <span>Start Your Build</span>
+                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-2" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-32 px-6 md:px-24 bg-zinc-900">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-sm tracking-[0.3em] uppercase text-brand-gold mb-12 text-center" style="font-size:1.4em;">Our Building Process</h2>
+            <p class="text-center text-lg opacity-60 mb-16 max-w-2xl mx-auto">
+                A streamlined, transparent approach that ensures your construction project runs smoothly from start to finish
+            </p>
+            
+            <div class="space-y-24 relative">
+                <!-- Progress Line -->
+                <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-white/10 -translate-x-1/2 hidden md:block"></div>
+
+                <div class="flex flex-col md:flex-row items-center gap-12 relative process-step">
+                    <div class="md:w-1/2 md:text-right">
+                        <h4 class="text-2xl font-serif mb-4">Initial Consultation</h4>
+                        <p class="opacity-60 text-base">We listen to your vision, requirements, and budget to understand your project fully.</p>
+                    </div>
+                    <div class="w-6 h-6 rounded-full bg-brand-gold z-10 shadow-[0_0_15px_rgba(212,175,55,0.5)]"></div>
+                    <div class="md:w-1/2 opacity-20 font-serif text-5xl">01</div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12 relative process-step">
+                    <div class="md:w-1/2">
+                        <h4 class="text-2xl font-serif mb-4">Design & Planning</h4>
+                        <p class="opacity-60 text-base">Detailed plans, 3D models, and material selections tailored to your preferences.</p>
+                    </div>
+                    <div class="w-6 h-6 rounded-full bg-brand-gold z-10 shadow-[0_0_15px_rgba(212,175,55,0.5)]"></div>
+                    <div class="md:w-1/2 md:text-right opacity-20 font-serif text-5xl">02</div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center gap-12 relative process-step">
+                    <div class="md:w-1/2 md:text-right">
+                        <h4 class="text-2xl font-serif mb-4">Construction Phase</h4>
+                        <p class="opacity-60 text-base">Skilled craftsmen bring your project to life with quality materials and precision.</p>
+                    </div>
+                    <div class="w-6 h-6 rounded-full bg-brand-gold z-10 shadow-[0_0_15px_rgba(212,175,55,0.5)]"></div>
+                    <div class="md:w-1/2 opacity-20 font-serif text-5xl">03</div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12 relative process-step">
+                    <div class="md:w-1/2">
+                        <h4 class="text-2xl font-serif mb-4">Final Inspection & Handover</h4>
+                        <p class="opacity-60 text-base">Thorough quality check and walkthrough before delivering your completed project.</p>
+                    </div>
+                    <div class="w-6 h-6 rounded-full bg-brand-gold z-10 shadow-[0_0_15px_rgba(212,175,55,0.5)]"></div>
+                    <div class="md:w-1/2 md:text-right opacity-20 font-serif text-5xl">04</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="py-20 md:py-32 px-6 md:px-24 mobile-small md:normal">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-xs md:text-sm tracking-[0.3em] uppercase text-brand-gold mb-4 md:mb-6 text-center">Our Commitment</h2>
+            <h3 class="text-2xl md:text-5xl lg:text-7xl font-serif text-center mb-12 md:mb-16">Building With Integrity</h3>
+            
+            <div class="grid md:grid-cols-3 gap-6 md:gap-12">
+                <div class="p-6 md:p-10 border border-white/5 bg-white/[0.01] rounded-sm hover:border-brand-gold/30 transition-all duration-300">
+                    <h4 class="text-lg md:text-xl font-serif mb-3 md:mb-4">Quality Materials</h4>
+                    <p class="text-sm md:text-sm opacity-60">We use only premium, durable materials from trusted suppliers.</p>
+                </div>
+                <div class="p-6 md:p-10 border border-brand-gold/20 bg-brand-gold/5 rounded-sm hover:border-brand-gold/40 transition-all duration-300">
+                    <h4 class="text-lg md:text-xl font-serif mb-3 md:mb-4">Skilled Craftsmen</h4>
+                    <p class="text-sm md:text-sm opacity-60">Our team consists of experienced, licensed professionals.</p>
+                </div>
+                <div class="p-6 md:p-10 border border-white/5 bg-white/[0.01] rounded-sm hover:border-brand-gold/30 transition-all duration-300">
+                    <h4 class="text-lg md:text-xl font-serif mb-3 md:mb-4">Warranty & Support</h4>
+                    <p class="text-sm md:text-sm opacity-60">Comprehensive warranty on all workmanship and materials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 md:py-32 bg-brand-light text-brand-dark mobile-small md:normal">
+        <div class="px-6 md:px-24 max-w-4xl mx-auto text-center">
+            <div class="text-4xl md:text-6xl font-serif opacity-10 mb-6 md:mb-8">"</div>
+            <p class="text-lg md:text-2xl lg:text-4xl font-serif leading-relaxed mb-8 md:mb-12">
+                Ramath & Ramath built our dream home exactly as we imagined. Their attention to detail, communication, and craftsmanship were exceptional. We couldn't be happier!
+            </p>
+            <div class="uppercase tracking-widest text-xs md:text-sm font-bold">The Rodriguez Family • Custom Home Clients</div>
+            <div class="mt-3 md:mt-4 text-xs opacity-60">Modern Residence Project • Completed 2024</div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 md:py-32 px-6 md:px-24 bg-brand-dark mobile-small md:normal">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-xs md:text-sm tracking-[0.3em] uppercase text-brand-gold mb-4 md:mb-6 text-center">Common Questions</h2>
+            <h3 class="text-2xl md:text-5xl lg:text-7xl font-serif text-center mb-12 md:mb-16">Frequently Asked</h3>
+            
+            <div class="space-y-4 md:space-y-6">
+                <div class="glass p-6 md:p-8 rounded-sm">
+                    <h4 class="text-lg md:text-xl font-serif mb-3 md:mb-4">How long does a typical construction project take?</h4>
+                    <p class="opacity-70 text-sm md:text-base">Timelines vary by project size. Custom homes typically take 6-12 months, while renovations take 2-6 months. We provide detailed schedules upfront.</p>
+                </div>
+                
+                <div class="glass p-6 md:p-8 rounded-sm">
+                    <h4 class="text-lg md:text-xl font-serif mb-3 md:mb-4">Do you provide fixed-price quotes?</h4>
+                    <p class="opacity-70 text-sm md:text-base">Yes, we provide transparent, fixed-price quotes with no hidden costs. Any changes are discussed and approved before implementation.</p>
+                </div>
+                
+                <div class="glass p-6 md:p-8 rounded-sm">
+                    <h4 class="text-lg md:text-xl font-serif mb-3 md:mb-4">Are you licensed and insured?</h4>
+                    <p class="opacity-70 text-sm md:text-base">Absolutely. We are fully licensed, bonded, and insured. We carry comprehensive liability and workers' compensation insurance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32 px-6 md:px-24 relative overflow-hidden bg-brand-dark mobile-small md:normal">
+        <!-- Background CSS Art -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-brand-concrete/20 -skew-x-12 translate-x-1/2 pointer-events-none hidden md:block"></div>
+
+        <div class="grid md:grid-cols-2 gap-12 md:gap-24 relative z-10">
+            <div>
+                <h2 class="text-xs md:text-sm tracking-[0.3em] uppercase text-brand-gold mb-6 md:mb-8 block">Get In Touch</h2>
+                <h3 class="text-3xl md:text-5xl lg:text-8xl font-serif mb-8 md:mb-12">Start Your <br> Build Today</h3>
+                
+                <div class="space-y-8 md:space-y-12">
+                    <div>
+                        <h4 class="text-[10px] md:text-xs uppercase tracking-widest opacity-40 mb-1 md:mb-2">Email</h4>
+                        <a href="mailto:hello@ramath-construction.com" class="text-lg md:text-2xl hover:text-brand-gold transition-colors duration-300">hello@ramath-construction.com</a>
+                    </div>
+                    <div>
+                        <h4 class="text-[10px] md:text-xs uppercase tracking-widest opacity-40 mb-1 md:mb-2">Phone</h4>
+                        <a href="tel:+11234567890" class="text-lg md:text-2xl hover:text-brand-gold transition-colors duration-300">+1 (123) 456-7890</a>
+                    </div>
+                    <div>
+                        <h4 class="text-[10px] md:text-xs uppercase tracking-widest opacity-40 mb-1 md:mb-2">Office Location</h4>
+                        <p class="text-lg md:text-2xl leading-relaxed">
+                            123 Construction Way,<br>
+                            New York, NY 10001
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-[10px] md:text-xs uppercase tracking-widest opacity-40 mb-1 md:mb-2">Service Areas</h4>
+                        <p class="text-lg md:text-2xl leading-relaxed">
+                            Serving New York, New Jersey,<br>
+                            and Connecticut
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass p-6 md:p-12 rounded-sm">
+                <form class="space-y-6 md:space-y-10" id="contact-form">
+                    <div class="relative group">
+                        <label class="text-[10px] md:text-xs uppercase tracking-widest opacity-50 mb-1 md:mb-2 block">Name</label>
+                        <input type="text" placeholder="Your name" class="w-full bg-transparent border-b border-white/20 py-2 md:py-3 focus:outline-none focus:border-brand-gold transition-colors duration-300 text-sm md:text-base" required>
+                    </div>
+                    <div class="relative">
+                        <label class="text-[10px] md:text-xs uppercase tracking-widest opacity-50 mb-1 md:mb-2 block">Email</label>
+                        <input type="email" placeholder="your@email.com" class="w-full bg-transparent border-b border-white/20 py-2 md:py-3 focus:outline-none focus:border-brand-gold transition-colors duration-300 text-sm md:text-base" required>
+                    </div>
+                    <div class="relative">
+                        <label class="text-[10px] md:text-xs uppercase tracking-widest opacity-50 mb-1 md:mb-2 block">Project Type</label>
+                        <select class="w-full bg-transparent border-b border-white/20 py-2 md:py-3 focus:outline-none focus:border-brand-gold transition-colors duration-300 text-sm md:text-base">
+                            <option value="">Select project type</option>
+                            <option value="new-home">New Home Construction</option>
+                            <option value="renovation">Renovation/Remodeling</option>
+                            <option value="commercial">Commercial Construction</option>
+                            <option value="addition">Home Addition</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="relative">
+                        <label class="text-[10px] md:text-xs uppercase tracking-widest opacity-50 mb-1 md:mb-2 block">Message</label>
+                        <textarea placeholder="Tell us about your construction project..." rows="3" class="w-full bg-transparent border-b border-white/20 py-2 md:py-3 focus:outline-none focus:border-brand-gold transition-colors duration-300 text-sm md:text-base"></textarea>
+                    </div>
+                    <button type="submit" class="group flex items-center gap-3 md:gap-4 text-xs md:text-sm uppercase tracking-[0.3em] font-bold hover:text-brand-gold transition-colors duration-300 px-6 md:px-8 py-3 md:py-4 border border-white/20 hover:border-brand-gold w-full justify-center">
+                        Get Free Consultation
+                        <svg class="w-4 h-4 md:w-6 md:h-6 transition-transform group-hover:translate-x-2" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 md:py-12 px-6 md:px-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8 mobile-small md:normal">
+        <!-- Logo in footer -->
+        <div class="text-sm md:text-base font-serif font-bold tracking-tighter opacity-50 uppercase">
+            <img src="8.png" alt="RAMATH & RAMATH Construction" class="logo-img h-6 md:h-8">
+        </div>
+        <div class="flex gap-6 md:gap-8 text-xs uppercase tracking-widest opacity-40">
+            <a href="#" class="hover:text-brand-gold transition-colors duration-300">License #12345</a>
+            <a href="#" class="hover:text-brand-gold transition-colors duration-300">Insured & Bonded</a>
+            <a href="#" class="hover:text-brand-gold transition-colors duration-300">BBB Accredited</a>
+        </div>
+        <div class="text-xs uppercase tracking-widest opacity-30 text-center md:text-right">
+            &copy; 2024 Ramath & Ramath Construction<br class="hidden md:block">
+            Quality Building • Lasting Relationships
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 md:bottom-8 right-6 md:right-8 w-10 h-10 md:w-12 md:h-12 bg-brand-gold/20 backdrop-blur-sm border border-brand-gold/30 rounded-full flex items-center justify-center opacity-0 transition-all duration-300 hover:bg-brand-gold/30 z-40">
+        <svg class="w-4 h-4 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M5 15L12 8L19 15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <script>
+        // --- SMOOTH SCROLL (Lenis) ---
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // Sync ScrollTrigger with Lenis
+        lenis.on('scroll', ScrollTrigger.update)
+
+        // --- CUSTOM CURSOR ---
+        const cursor = document.getElementById('cursor');
+        if (cursor) {
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursor, {
+                    x: e.clientX - 6,
+                    y: e.clientY - 6,
+                    duration: 0.2,
+                    ease: 'power2.out'
+                });
+            });
+
+            document.querySelectorAll('a, button, input, textarea, select').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    gsap.to(cursor, { scale: 3, opacity: 0.3, duration: 0.3 });
+                });
+                el.addEventListener('mouseleave', () => {
+                    gsap.to(cursor, { scale: 1, opacity: 1, duration: 0.3 });
+                });
+            });
+        }
+
+        // --- MOBILE MENU ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const lines = ['line1', 'line2', 'line3'].map(id => document.getElementById(id));
+        
+        let menuOpen = false;
+        
+        function toggleMobileMenu() {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('active');
+            
+            // Hamburger to X animation
+            if (menuOpen) {
+                lines[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                lines[1].style.opacity = '0';
+                lines[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+            } else {
+                lines[0].style.transform = 'none';
+                lines[1].style.opacity = '1';
+                lines[2].style.transform = 'none';
+            }
+        }
+        
+        function closeMobileMenu() {
+            menuOpen = false;
+            mobileMenu.classList.remove('active');
+            lines[0].style.transform = 'none';
+            lines[1].style.opacity = '1';
+            lines[2].style.transform = 'none';
+        }
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        }
+
+        // --- GSAP ANIMATIONS ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            
+            tl.to('.hero-subtitle', { y: 0, duration: 1, ease: 'expo.out' })
+              .to('#hero-title', { opacity: 1, y: 0, duration: 1.5, ease: 'expo.out' }, '-=0.5')
+              .to('.hero-desc', { y: 0, duration: 1, ease: 'expo.out' }, '-=1')
+              .to('#hero-cta', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, '-=0.8')
+              .to('#nav-logo', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, '-=1');
+
+            // Float scroll line
+            gsap.to('#scroll-line', {
+                y: '100%',
+                duration: 1.5,
+                repeat: -1,
+                ease: 'power2.inOut'
+            });
+            
+            // NEW: Gentle floating animation for background elements
+            gsap.to('.gentle-float', {
+                y: 'random(-20, 20)',
+                rotation: 'random(-5, 5)',
+                duration: 'random(3, 6)',
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+                stagger: 0.5
+            });
+        });
+
+        // Section Reveal Animations (excluding services cards)
+        const sections = document.querySelectorAll('section:not(#services)');
+        sections.forEach(section => {
+            gsap.from(section.querySelectorAll('h2, h3, p'), {
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                y: 30,
+                stagger: 0.1,
+                duration: 1,
+                ease: 'expo.out'
+            });
+        });
+
+        // NEW: Mobile Projects Horizontal Scroll
+        const projectsScroll = document.getElementById('projects-mobile-scroll');
+        const scrollIndicator = document.getElementById('scroll-indicator');
+        const scrollDots = scrollIndicator ? scrollIndicator.querySelectorAll('.scroll-dot') : [];
+        
+        if (projectsScroll && scrollIndicator) {
+            // Update scroll indicator
+            projectsScroll.addEventListener('scroll', () => {
+                const scrollLeft = projectsScroll.scrollLeft;
+                const scrollWidth = projectsScroll.scrollWidth - projectsScroll.clientWidth;
+                const activeIndex = Math.round((scrollLeft / scrollWidth) * (scrollDots.length - 1));
+                
+                scrollDots.forEach((dot, index) => {
+                    if (index === activeIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Click on dots to scroll
+            scrollDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    const cardWidth = projectsScroll.querySelector('.project-card-mobile').offsetWidth + 24; // width + margin
+                    projectsScroll.scrollTo({
+                        left: index * cardWidth,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Animate mobile project cards
+            const mobileCards = projectsScroll.querySelectorAll('.project-card-mobile');
+            mobileCards.forEach((card, index) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        containerAnimation: false,
+                    },
+                    opacity: 0,
+                    x: 50,
+                    duration: 0.8,
+                    ease: 'expo.out',
+                    delay: index * 0.1
+                });
+            });
+        }
+
+        // NEW: Projects section special animations (Desktop)
+        const projectCards = document.querySelectorAll('.projects-container-desktop .project-card');
+        projectCards.forEach((card, index) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                ease: 'expo.out',
+                delay: index * 0.1
+            });
+            
+            // Hover effect enhancement
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card.querySelector('.project-number'), {
+                    scale: 1.1,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card.querySelector('.project-number'), {
+                    scale: 1,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // UPDATED: Project stats counter animation
+        const projectStats = document.querySelectorAll('.projects-container-desktop .glass .text-3xl, .projects-container-desktop .glass .text-5xl');
+        if (projectStats.length > 0) {
+            const finalValues = {
+                0: 15, // "15+"
+                1: 100, // "100%"
+                2: 5,   // "5★"
+                3: 0    // "NEW" (no animation)
+            };
+            
+            projectStats.forEach((stat, index) => {
+                if (index === 3) return; // Skip "NEW"
+                
+                const finalValue = finalValues[index];
+                const duration = 1.5;
+                const steps = 45;
+                const increment = finalValue / (duration * steps);
+                let current = 0;
+                
+                ScrollTrigger.create({
+                    trigger: '.projects-container-desktop .glass',
+                    start: 'top 80%',
+                    onEnter: () => {
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= finalValue) {
+                                stat.textContent = finalValue + (index === 0 ? '+' : (index === 1 ? '%' : '★'));
+                                clearInterval(timer);
+                            } else {
+                                stat.textContent = Math.floor(current) + (index === 1 ? '%' : '');
+                            }
+                        }, 1000 / steps);
+                    },
+                    once: true
+                });
+            });
+        }
+
+        // Team Cards Animation
+        gsap.from('#team .glass', {
+            scrollTrigger: {
+                trigger: '#team',
+                start: 'top 70%',
+            },
+            opacity: 0,
+            y: 50,
+            stagger: 0.2,
+            duration: 1,
+            ease: 'expo.out'
+        });
+
+        // Process Step Reveal
+        document.querySelectorAll('.process-step').forEach((step, i) => {
+            gsap.from(step, {
+                scrollTrigger: {
+                    trigger: step,
+                    start: 'top 85%',
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                ease: 'expo.out',
+                delay: i * 0.1
+            });
+        });
+
+        // Smooth Appearance for Contact
+        gsap.from('#contact .glass', {
+            scrollTrigger: {
+                trigger: '#contact',
+                start: 'top 70%',
+            },
+            opacity: 0,
+            scale: 0.95,
+            duration: 1.5,
+            ease: 'expo.out'
+        });
+
+        // --- BACK TO TOP BUTTON ---
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.style.opacity = '1';
+                backToTopBtn.style.pointerEvents = 'auto';
+            } else {
+                backToTopBtn.style.opacity = '0';
+                backToTopBtn.style.pointerEvents = 'none';
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            lenis.scrollTo(0, { duration: 1.5 });
+        });
+
+        // --- FORM SUBMISSION ---
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple form validation
+                const inputs = this.querySelectorAll('input[required], textarea[required]');
+                let valid = true;
+                
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        valid = false;
+                        input.style.borderColor = '#ff4444';
+                    } else {
+                        input.style.borderColor = '';
+                    }
+                });
+                
+                if (valid) {
+                    // In a real application, you would send data to a server here
+                    alert('Thank you for your inquiry! We will contact you within 24 hours for a free consultation.');
+                    this.reset();
+                } else {
+                    alert('Please fill in all required fields.');
+                }
+            });
+        }
+        
+        // NEW: Logo animation on scroll
+        const logo = document.querySelector('.logo-img');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                gsap.to(logo, { scale: 0.95, duration: 0.3 });
+            } else {
+                gsap.to(logo, { scale: 1, duration: 0.3 });
+            }
+        });
+        
+    </script>
+</body>
+</html>
